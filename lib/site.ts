@@ -52,10 +52,12 @@ export const WA_HOMECARE_URL = `https://wa.me/6289672094027?text=${encodeURIComp
 
 export const WA_URL = `https://wa.me/6289672094027?text=${encodeURIComponent(WA_MESSAGE)}`;
 
-export const NAV: readonly { href: string; label: string; page?: string }[] = [
+/** `direct`: di beranda pun menuju `page`, bukan anchor. */
+export const NAV: readonly { href: string; label: string; page?: string; direct?: boolean }[] = [
   { href: "#beranda", label: "Beranda" },
   { href: "#tentang-kami", label: "Tentang Kami" },
   { href: "#layanan", label: "Layanan" },
+  { href: "#kondisi", label: "Kondisi", page: "/kondisi", direct: true },
   { href: "#homecare", label: "Homecare", page: "/homecare" },
   { href: "#faq", label: "FAQ" },
   { href: "#kontak", label: "Kontak" },

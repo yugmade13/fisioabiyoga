@@ -1,3 +1,4 @@
+import type { ConditionPage } from "./conditions";
 import { BUSINESS, FAQ, SERVICE_AREAS, SITE_URL } from "./site";
 
 const BUSINESS_ID = `${SITE_URL}/#business`;
@@ -125,9 +126,24 @@ export const jsonLd = {
   ],
 };
 
-/** Halaman /homecare: Service homecare berdiri sendiri, bisnis merujuknya lewat @id. */
-export function homecareJsonLd(faq: readonly { q: string; a: string }[]) {
-  const url = `${SITE_URL}/homecare`;
+/** Halaman turunan beranda: bisnis, Service homecare, WebPage, breadcrumb, dan FAQ. */
+function subPageJsonLd({
+  path,
+  name,
+  crumb,
+  about,
+  faq,
+  parents = [],
+}: {
+  path: string;
+  name: string;
+  crumb: string;
+  about?: object;
+  faq?: readonly { q: string; a: string }[];
+  /** Tingkat breadcrumb di antara Beranda dan halaman ini. */
+  parents?: readonly { name: string; path: string }[];
+}) {
+  const url = `${SITE_URL}${path}`;
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -137,22 +153,52 @@ export function homecareJsonLd(faq: readonly { q: string; a: string }[]) {
         "@type": "WebPage",
         "@id": `${url}#webpage`,
         url,
-        name: "Fisioterapi Homecare Solo & Sukoharjo",
+        name,
         inLanguage: "id-ID",
         isPartOf: { "@id": WEBSITE_ID },
-        about: { "@id": homecareServiceId },
+        about,
         breadcrumb: { "@id": `${url}#breadcrumb` },
       },
       {
         "@type": "BreadcrumbList",
         "@id": `${url}#breadcrumb`,
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Beranda", item: `${SITE_URL}/` },
-          { "@type": "ListItem", position: 2, name: "Homecare", item: url },
-        ],
+        itemListElement: [{ name: "Beranda", path: "/" }, ...parents, { name: crumb, path }].map((c, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          name: c.name,
+          item: `${SITE_URL}${c.path}`,
+        })),
       },
-      faqNode(`${url}#faq`, faq),
+      ...(faq ? [faqNode(`${url}#faq`, faq)] : []),
       websiteNode,
     ],
   };
+}
+
+/** Halaman /kondisi. */
+export function conditionIndexJsonLd() {
+  return subPageJsonLd({ path: "/kondisi", name: "Kondisi yang Ditangani", crumb: "Kondisi" });
+}
+
+/** Halaman /homecare: Service homecare berdiri sendiri, bisnis merujuknya lewat @id. */
+export function homecareJsonLd(faq: readonly { q: string; a: string }[]) {
+  return subPageJsonLd({
+    path: "/homecare",
+    name: "Fisioterapi Homecare Solo & Sukoharjo",
+    crumb: "Homecare",
+    about: { "@id": homecareServiceId },
+    faq,
+  });
+}
+
+/** Halaman /kondisi/[slug]. */
+export function conditionJsonLd(page: ConditionPage) {
+  return subPageJsonLd({
+    path: `/kondisi/${page.slug}`,
+    name: page.heading,
+    crumb: page.heading,
+    parents: [{ name: "Kondisi", path: "/kondisi" }],
+    about: { "@type": "MedicalCondition", name: page.condition },
+    faq: page.faq,
+  });
 }

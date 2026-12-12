@@ -11,7 +11,7 @@ import { Logo, external } from "./ui";
  */
 export function Navbar({ current }: { current?: string }) {
   const isHome = !current;
-  const hrefOf = (n: (typeof NAV)[number]) => (isHome ? n.href : (n.page ?? "/" + n.href));
+  const hrefOf = (n: (typeof NAV)[number]) => (isHome && !n.direct ? n.href : (n.page ?? "/" + n.href));
   const isActive = (n: (typeof NAV)[number]) => (isHome ? active === n.href : n.page === current);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -57,11 +57,11 @@ export function Navbar({ current }: { current?: string }) {
       }`}
     >
       <div className="wrap flex h-[72px] items-center justify-between gap-4">
-        <a href={isHome ? "#beranda" : "/"} aria-label="Fisioterapi Abiyoga, ke beranda" onClick={() => setOpen(false)}>
+        <a href={isHome ? "#beranda" : "/"} aria-label="Fisioterapi Abiyoga, ke beranda" className="shrink-0" onClick={() => setOpen(false)}>
           <Logo />
         </a>
 
-        <nav aria-label="Navigasi utama" className="hidden lg:block">
+        <nav aria-label="Navigasi utama" className="hidden xl:block">
           <ul className="flex items-center gap-1">
             {NAV.map((n) => {
               const on = isActive(n);
@@ -70,14 +70,14 @@ export function Navbar({ current }: { current?: string }) {
                   <a
                     href={hrefOf(n)}
                     aria-current={on ? (isHome ? "true" : "page") : undefined}
-                    className={`relative rounded-[10px] px-3.5 py-2 text-[15px] font-medium transition-colors ${
+                    className={`relative whitespace-nowrap rounded-[10px] px-2.5 py-2 text-[15px] font-medium transition-colors ${
                       on ? "text-primary" : "text-ink hover:text-primary"
                     }`}
                   >
                     {n.label}
                     <span
                       aria-hidden="true"
-                      className={`absolute inset-x-3.5 -bottom-0.5 h-0.5 rounded-full bg-primary transition-opacity ${
+                      className={`absolute inset-x-2.5 -bottom-0.5 h-0.5 rounded-full bg-primary transition-opacity ${
                         on ? "opacity-100" : "opacity-0"
                       }`}
                     />
@@ -90,11 +90,11 @@ export function Navbar({ current }: { current?: string }) {
 
         <div className="flex items-center gap-2">
           <a href={WA_URL} className="btn btn-wa hidden shadow-none sm:inline-flex" {...external}>
-            <WhatsAppIcon size={18} /> Reservasi WhatsApp
+            <WhatsAppIcon size={18} /> <span>Reservasi<span className="xl:hidden 2xl:inline"> WhatsApp</span></span>
           </a>
           <button
             type="button"
-            className="inline-flex size-12 items-center justify-center rounded-btn border border-line text-navy transition-colors hover:bg-surface-blue lg:hidden"
+            className="inline-flex size-12 items-center justify-center rounded-btn border border-line text-navy transition-colors hover:bg-surface-blue xl:hidden"
             aria-expanded={open}
             aria-controls="menu-seluler"
             aria-label={open ? "Tutup menu" : "Buka menu"}
@@ -105,7 +105,7 @@ export function Navbar({ current }: { current?: string }) {
         </div>
       </div>
 
-      <nav id="menu-seluler" aria-label="Navigasi seluler" hidden={!open} className="border-t border-line bg-white lg:hidden">
+      <nav id="menu-seluler" aria-label="Navigasi seluler" hidden={!open} className="border-t border-line bg-white xl:hidden">
         <ul className="wrap flex flex-col gap-1 py-4">
           {NAV.map((n) => (
             <li key={n.href}>

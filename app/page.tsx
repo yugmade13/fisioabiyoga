@@ -35,6 +35,8 @@ import { IconTile, SectionHead, WaButton, external } from "@/components/ui";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { BUSINESS, SERVICE_AREA_COUNT, SERVICE_AREAS, CONDITIONS, STEPS } from "@/lib/site";
 import { jsonLd } from "@/lib/schema";
+import { ConditionCard } from "@/components/ConditionCard";
+import { FEATURED_CONDITIONS, VISIBLE_CONDITION_PAGES } from "@/lib/conditions";
 
 const WA_PRIMARY_PLAIN = "https://wa.me/6289672094027";
 
@@ -344,26 +346,36 @@ export default function Home() {
               </p>
             </div>
 
-            <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {CONDITIONS.map(([name, text], i) => (
-                <li
-                  key={name}
-                  className="reveal group relative overflow-hidden rounded-card border border-line bg-white p-6 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:border-line-blue hover:shadow-soft"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-y-0 left-0 w-1 origin-top scale-y-0 bg-primary transition-transform duration-300 group-hover:scale-y-100"
-                  />
-                  <div className="flex items-start justify-between gap-4">
-                    <h3 className="text-lg font-bold">{name}</h3>
-                    <span aria-hidden="true" className="font-display text-sm font-bold text-line-blue group-hover:text-primary">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                  </div>
-                  <p className="mt-2 text-[15px] leading-relaxed text-muted">{text}</p>
-                </li>
+            <ul className="mt-12 grid gap-4 lg:grid-cols-3">
+              {FEATURED_CONDITIONS.map((name) => (
+                <ConditionCard key={name} name={name} />
               ))}
             </ul>
+
+            <ul aria-label="Kondisi lainnya" className="reveal mt-6 flex flex-wrap gap-2">
+              {CONDITIONS.filter(([name]) => !FEATURED_CONDITIONS.includes(name)).map(([name]) => {
+                const page = VISIBLE_CONDITION_PAGES.find((c) => c.condition === name);
+                const chip = "inline-flex min-h-11 items-center rounded-full border border-line-blue bg-white px-4 text-[14px] font-semibold text-navy";
+                return (
+                  <li key={name}>
+                    {page ? (
+                      <Link href={`/kondisi/${page.slug}`} className={`${chip} transition-colors hover:border-primary hover:bg-surface-blue`}>
+                        {name}
+                      </Link>
+                    ) : (
+                      <span className={chip}>{name}</span>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+
+            <Link
+              href="/kondisi"
+              className="reveal mt-6 inline-flex min-h-12 items-center gap-2 font-semibold text-primary hover:underline"
+            >
+              Lihat semua kondisi <ArrowRightIcon size={18} />
+            </Link>
 
             <div className="reveal mt-8 flex flex-col items-start justify-between gap-4 rounded-panel border border-line-blue bg-surface-hero p-6 sm:flex-row sm:items-center md:px-8">
               <div className="flex items-center gap-4">
