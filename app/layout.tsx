@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     "Fisioterapi Wonosari Klaten",
     "Fisioterapi Panggilan ke Rumah",
   ],
-  authors: [{ name: "Muhammad Ali Abiyoga" }],
+  authors: [{ name: "Muhammad Alifudhin Abiyoga" }],
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",

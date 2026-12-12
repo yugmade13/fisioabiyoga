@@ -16,6 +16,15 @@ export function Footer() {
             <p className="mt-5 max-w-xs text-sm leading-relaxed">
               Praktik Mandiri Fisioterapi di Kadilangu, Baki, Sukoharjo, dengan pilihan layanan klinik dan homecare.
             </p>
+            <p className="mt-4 max-w-xs text-xs leading-relaxed">
+              Fisioterapis:
+              <br />
+              <span className="whitespace-nowrap">
+                {BUSINESS.therapist}, {BUSINESS.therapistTitle}
+              </span>
+              <br />
+              No. STR {BUSINESS.strNumber}
+            </p>
           </div>
           <nav aria-label="Navigasi footer">
             <p className="font-display font-bold text-white">Navigasi</p>

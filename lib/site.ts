@@ -14,7 +14,10 @@ export const BUSINESS = {
   name: "Fisioterapi Abiyoga",
   legalName: "Praktik Mandiri Fisioterapi Abiyoga",
   tagline: "Caring for Every Step You Take",
-  therapist: "Muhammad Ali Abiyoga",
+  // Nama dan gelar sesuai Surat Izin Praktik Fisioterapis (SIPF).
+  therapist: "Muhammad Alifudhin Abiyoga",
+  therapistTitle: "S.Tr.Kes., Ftr",
+  strNumber: "FC00001748252967",
   phone: "+6289672094027",
   phoneDisplay: "+62 896-7209-4027",
   street: "Kadilangu RT 1 RW 2",

@@ -187,3 +187,10 @@ export function FacebookIcon({ size = 20, className }: IconProps) {
     </svg>
   );
 }
+
+export const CopyIcon = (p: IconProps) => (
+  <Svg {...p}>
+    <rect x="8.5" y="8.5" width="12" height="12" rx="3" />
+    <path d="M15.5 8.5V6.5a3 3 0 0 0-3-3h-6a3 3 0 0 0-3 3v6a3 3 0 0 0 3 3h2" />
+  </Svg>
+);

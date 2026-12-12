@@ -68,7 +68,14 @@ function businessNode(homecareOffer: object) {
     },
     hasMap: BUSINESS.mapsUrl,
     areaServed,
-    employee: { "@type": "Person", name: BUSINESS.therapist, jobTitle: "Fisioterapis" },
+    employee: {
+      "@type": "Person",
+      name: BUSINESS.therapist,
+      honorificSuffix: BUSINESS.therapistTitle,
+      image: `${SITE_URL}/images/muhammad-alifudhin-abiyoga.webp`,
+      jobTitle: "Fisioterapis",
+      identifier: { "@type": "PropertyValue", name: "Nomor STR", value: BUSINESS.strNumber },
+    },
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",

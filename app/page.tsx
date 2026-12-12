@@ -1,7 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import heroImg from "@/public/images/fisioterapi-abiyoga-hero.webp";
+import portraitImg from "@/public/images/muhammad-alifudhin-abiyoga.webp";
 import { AreaMap } from "@/components/AreaMap";
+import { CopyButton } from "@/components/CopyButton";
 import { Faq } from "@/components/Faq";
 import {
   ActivityIcon,
@@ -450,30 +452,39 @@ export default function Home() {
         {/* ── Profil Fisioterapis ──────────────────────────── */}
         <section id="profil" aria-labelledby="profil-title" className="py-20 md:py-28">
           <div className="wrap grid items-center gap-14 lg:grid-cols-[5fr_7fr] lg:gap-20">
-            {/* TODO: ganti panel ini dengan potret resmi:
-                <Image src="/images/muhammad-ali-abiyoga.webp" alt="Muhammad Ali Abiyoga, fisioterapis." … /> */}
             <figure className="reveal relative mx-auto w-full max-w-md lg:max-w-none">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-panel bg-linear-to-br from-primary via-[#1f5f99] to-navy">
-                <div aria-hidden="true" className="absolute inset-0">
-                  <div className="absolute left-1/2 top-[38%] size-[120%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/10" />
-                  <div className="absolute left-1/2 top-[38%] size-[85%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/10" />
-                  <div className="absolute left-1/2 top-[38%] size-[50%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/15" />
-                  <span className="absolute left-1/2 top-[38%] -translate-x-1/2 -translate-y-1/2 font-display text-[88px] font-extrabold tracking-tight text-white/90">
-                    MA
-                  </span>
-                </div>
+              <div className="relative aspect-[4/5] overflow-hidden rounded-panel bg-surface-blue shadow-lift">
+                <Image
+                  src={portraitImg}
+                  alt="Muhammad Alifudhin Abiyoga, S.Tr.Kes., Ftr, fisioterapis."
+                  placeholder="blur"
+                  sizes="(min-width: 1024px) 460px, (min-width: 448px) 448px, 100vw"
+                  className="size-full object-cover object-[50%_12%]"
+                />
+                <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-2/5 bg-linear-to-t from-navy/80 via-navy/30 to-transparent" />
               </div>
-              <figcaption className="absolute inset-x-4 bottom-4 rounded-card border border-white/20 bg-white/10 p-5 text-white backdrop-blur-md">
+              <figcaption className="absolute inset-x-3 bottom-3 rounded-card border border-white/20 bg-white/10 p-3.5 text-white backdrop-blur-md sm:inset-x-4 sm:bottom-4 sm:p-5">
                 <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-inverse-muted">
                   Fisioterapis
                 </span>
-                <span className="mt-1 block font-display text-xl font-bold">{BUSINESS.therapist}</span>
+                <span className="@container mt-1 block">
+                  <span className="block whitespace-nowrap font-display text-[min(1.25rem,max(10px,4.6cqw))] font-bold leading-snug tracking-[-0.02em]">
+                    {BUSINESS.therapist}, {BUSINESS.therapistTitle}
+                  </span>
+                </span>
                 <span className="block text-sm text-inverse-muted">Pelayanan personal &amp; terjadwal</span>
               </figcaption>
             </figure>
 
             <div>
-              <SectionHead id="profil-title" eyebrow="Profil Fisioterapis" title={<>Didampingi langsung oleh {BUSINESS.therapist}</>} />
+              <SectionHead id="profil-title" eyebrow="Profil Fisioterapis" title={
+                  <span className="@container block">
+                    <span className="block">Didampingi langsung oleh</span>
+                    <span className="mt-2 block whitespace-nowrap text-[min(1.875rem,4.8cqw)] leading-tight">
+                      {BUSINESS.therapist}, {BUSINESS.therapistTitle}
+                    </span>
+                  </span>
+                } />
               <div className="reveal mt-6 space-y-4 leading-relaxed">
                 <p>
                   Setiap sesi dirancang untuk memberi ruang komunikasi yang baik antara pasien dan fisioterapis.{" "}
@@ -495,6 +506,15 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
+              <dl className="reveal mt-6 overflow-hidden rounded-card border border-line">
+                <div className="flex flex-wrap items-center justify-between gap-3 bg-white p-5">
+                  <div>
+                    <dt className="text-[12px] font-semibold uppercase tracking-wider text-muted">Nomor STR</dt>
+                    <dd className="mt-1 font-display text-[16px] font-bold tracking-wide text-navy">{BUSINESS.strNumber}</dd>
+                  </div>
+                  <CopyButton text={BUSINESS.strNumber} label="Salin nomor STR" />
+                </div>
+              </dl>
             </div>
           </div>
         </section>
