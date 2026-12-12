@@ -31,6 +31,14 @@ export const BUSINESS = {
   facebookUrl: "https://www.facebook.com/profile.php?id=61590041715733",
 } as const;
 
+export const OG_IMAGE = {
+  url: "/images/og-fisioterapi-abiyoga.jpg",
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: "Fisioterapi Abiyoga: fisioterapi di Sukoharjo dan Solo, klinik dan homecare",
+} as const;
+
 export const WA_MESSAGE =
   "Halo Fisioterapi Abiyoga, saya ingin melakukan reservasi fisioterapi. Mohon informasi jadwal yang tersedia.";
 

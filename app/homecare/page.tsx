@@ -23,6 +23,7 @@ import { homecareJsonLd } from "@/lib/schema";
 import {
   CONDITIONS,
   HOMECARE_FAQ,
+  OG_IMAGE,
   SERVICE_AREA_COUNT,
   SERVICE_AREAS,
   WA_HOMECARE_URL,
@@ -53,9 +54,9 @@ export const metadata: Metadata = {
     siteName: "Fisioterapi Abiyoga",
     title: TITLE,
     description: DESCRIPTION,
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: TITLE }],
+    images: [OG_IMAGE],
   },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/opengraph-image"] },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [OG_IMAGE.url] },
 };
 
 const FOR_WHOM = [
