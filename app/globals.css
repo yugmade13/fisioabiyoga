@@ -1,26 +1,209 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* ── Token desain (Pedoman Desain Fisioterapi Abiyoga) ───────────── */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: #1769aa;
+  --color-primary-dark: #125489;
+  --color-navy: #172b45;
+  --color-surface-blue: #eaf4fc;
+  --color-surface-base: #f8fafc;
+  --color-surface-hero: #f1f7fd;
+  --color-ink: #263445;
+  --color-muted: #64748b;
+  --color-line: #e2e8f0;
+  --color-line-blue: #d4e8f8;
+  --color-wa: #128354;
+  --color-wa-dark: #0e6b45;
+  --color-inverse-muted: #c5d8ea;
+
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-jakarta);
+
+  --radius-btn: 12px;
+  --radius-card: 16px;
+  --radius-panel: 20px;
+
+  --shadow-soft: 0 1px 2px rgb(23 43 69 / 0.04), 0 8px 24px -12px rgb(23 43 69 / 0.12);
+  --shadow-lift: 0 2px 6px rgb(23 43 69 / 0.04), 0 28px 56px -24px rgb(23 43 69 / 0.28);
+  --shadow-glow: 0 10px 30px -10px rgb(18 131 84 / 0.55);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: #fff;
+    color: var(--color-ink);
+    font-family: var(--font-inter), system-ui, sans-serif;
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-jakarta), system-ui, sans-serif;
+    color: var(--color-navy);
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  section[id] {
+    scroll-margin-top: 88px;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background: var(--color-line-blue);
+    color: var(--color-navy);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .wrap {
+    margin-inline: auto;
+    max-width: 1440px;
+    padding-inline: 22px;
+  }
+  @media (min-width: 768px) {
+    .wrap {
+      padding-inline: 36px;
+    }
+  }
+  @media (min-width: 1280px) {
+    .wrap {
+      padding-inline: 120px;
+    }
+  }
+
+  .h2 {
+    font-size: clamp(28px, 3.3vw, 42px);
+    line-height: 1.15;
+    font-weight: 800;
+  }
+
+  .btn {
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border-radius: var(--radius-btn);
+    padding: 12px 22px;
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 1.2;
+    white-space: nowrap;
+    transition:
+      background-color 0.2s,
+      border-color 0.2s,
+      color 0.2s,
+      box-shadow 0.2s,
+      transform 0.2s;
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn .btn-arrow {
+    transition: transform 0.2s;
+  }
+  .btn:hover .btn-arrow {
+    transform: translateX(3px);
+  }
+  .btn-wa {
+    background: var(--color-wa);
+    color: #fff;
+    box-shadow: var(--shadow-glow);
+  }
+  .btn-wa:hover {
+    background: var(--color-wa-dark);
+  }
+  .btn-ghost {
+    border: 1px solid var(--color-line-blue);
+    background: #fff;
+    color: var(--color-primary);
+  }
+  .btn-ghost:hover {
+    border-color: var(--color-primary);
+    background: var(--color-surface-blue);
+  }
+  .btn-white {
+    background: #fff;
+    color: var(--color-navy);
+  }
+  .btn-white:hover {
+    background: var(--color-surface-blue);
+  }
+
+  /* Latar titik halus */
+  .dot-grid {
+    background-image: radial-gradient(circle at 1px 1px, rgb(23 105 170 / 0.14) 1px, transparent 0);
+    background-size: 22px 22px;
+  }
+
+  .hero-bg {
+    background:
+      radial-gradient(55% 60% at 88% 8%, #d4e8f8 0%, transparent 70%),
+      radial-gradient(45% 55% at 0% 100%, #e3f0fb 0%, transparent 70%),
+      var(--color-surface-hero);
+  }
+}
+
+/* ── Animasi (dimatikan bila pengguna memilih gerak dikurangi) ───── */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes wa-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  80%,
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fade-up {
+    animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .wa-ping {
+    animation: wa-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: fade-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

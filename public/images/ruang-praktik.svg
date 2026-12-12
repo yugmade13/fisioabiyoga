@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800" fill="none">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#EAF4FC"/>
+      <stop offset="1" stop-color="#F8FAFC"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D4E8F8"/>
+      <stop offset="1" stop-color="#C5DDF0"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#BFDCF4"/>
+      <stop offset="1" stop-color="#EAF4FC"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="ball" cx=".35" cy=".3" r=".85">
+      <stop offset="0" stop-color="#5BA6E0"/>
+      <stop offset=".6" stop-color="#1769AA"/>
+      <stop offset="1" stop-color="#125489"/>
+    </radialGradient>
+    <linearGradient id="bed" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2B7DBF"/>
+      <stop offset="1" stop-color="#1769AA"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Dinding & lantai -->
+  <rect width="1000" height="800" fill="url(#wall)"/>
+  <rect y="570" width="1000" height="230" fill="url(#floor)"/>
+  <rect y="562" width="1000" height="12" fill="#fff"/>
+  <rect y="574" width="1000" height="3" fill="#B7D4EC"/>
+
+  <!-- Cahaya dari jendela -->
+  <path d="M110 380 L330 380 L640 800 L300 800 Z" fill="url(#beam)" opacity=".7"/>
+
+  <!-- Jendela -->
+  <rect x="84" y="84" width="256" height="304" rx="14" fill="#fff"/>
+  <rect x="100" y="100" width="224" height="272" rx="8" fill="url(#sky)"/>
+  <circle cx="262" cy="170" r="42" fill="#fff" opacity=".8"/>
+  <circle cx="262" cy="170" r="24" fill="#fff"/>
+  <path d="M100 372 V318 C140 296 170 330 212 308 C250 288 290 316 324 300 V372Z" fill="#9CC8EA" opacity=".8"/>
+  <g fill="#3E8C6F" opacity=".75">
+    <circle cx="150" cy="330" r="22"/><circle cx="178" cy="338" r="18"/><circle cx="128" cy="344" r="16"/>
+  </g>
+  <rect x="208" y="100" width="8" height="272" fill="#fff"/>
+  <rect x="100" y="228" width="224" height="8" fill="#fff"/>
+  <rect x="70" y="384" width="284" height="16" rx="8" fill="#fff"/>
+  <rect x="70" y="398" width="284" height="5" rx="2.5" fill="#D4E8F8"/>
+
+  <!-- Poster anatomi -->
+  <rect x="424" y="96" width="132" height="210" rx="10" fill="#fff" stroke="#D4E8F8" stroke-width="4"/>
+  <g stroke="#1769AA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".9">
+    <circle cx="490" cy="138" r="14" fill="#EAF4FC"/>
+    <path d="M490 154 V226"/>
+    <path d="M490 170 C468 170 456 184 452 208"/>
+    <path d="M490 170 C512 170 524 184 528 208"/>
+    <path d="M490 226 L474 276"/>
+    <path d="M490 226 L506 276"/>
+  </g>
+  <g fill="#1769AA">
+    <circle cx="490" cy="176" r="4"/><circle cx="490" cy="196" r="4"/><circle cx="490" cy="216" r="4"/>
+  </g>
+  <rect x="448" y="284" width="84" height="6" rx="3" fill="#D4E8F8"/>
+
+  <!-- Jam dinding -->
+  <circle cx="650" cy="160" r="40" fill="#fff" stroke="#D4E8F8" stroke-width="6"/>
+  <path d="M650 160 V136 M650 160 L668 170" stroke="#172B45" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="650" cy="160" r="4" fill="#1769AA"/>
+
+  <!-- Rak dinding -->
+  <rect x="716" y="274" width="226" height="14" rx="7" fill="#fff"/>
+  <rect x="716" y="286" width="226" height="4" rx="2" fill="#D4E8F8"/>
+  <path d="M740 288 v22 M918 288 v22" stroke="#B7D4EC" stroke-width="6" stroke-linecap="round"/>
+  <!-- handuk gulung -->
+  <g>
+    <rect x="740" y="226" width="64" height="48" rx="24" fill="#fff"/>
+    <rect x="740" y="226" width="64" height="48" rx="24" stroke="#D4E8F8" stroke-width="3"/>
+    <circle cx="772" cy="250" r="12" stroke="#D4E8F8" stroke-width="3"/>
+    <rect x="812" y="236" width="56" height="38" rx="19" fill="#EAF4FC"/>
+    <rect x="812" y="236" width="56" height="38" rx="19" stroke="#D4E8F8" stroke-width="3"/>
+    <circle cx="840" cy="255" r="9" stroke="#C5DDF0" stroke-width="3"/>
+  </g>
+  <!-- tanaman rak -->
+  <path d="M886 274 h40 l-5 -34 h-30 z" fill="#172B45"/>
+  <g fill="#2F9E74">
+    <path d="M906 240 C884 232 880 206 892 192 C906 204 910 224 906 240Z"/>
+    <path d="M906 240 C926 230 934 206 924 190 C908 202 902 224 906 240Z" fill="#128354"/>
+    <path d="M906 240 C902 220 906 196 906 178 C914 198 914 222 906 240Z" fill="#3FB589"/>
+  </g>
+
+  <!-- Meja terapi -->
+  <ellipse cx="520" cy="668" rx="290" ry="26" fill="#172B45" opacity=".14"/>
+  <rect x="300" y="650" width="440" height="16" rx="8" fill="#172B45"/>
+  <rect x="352" y="548" width="12" height="104" rx="4" fill="#263445"/>
+  <rect x="676" y="548" width="12" height="104" rx="4" fill="#263445"/>
+  <rect x="332" y="540" width="376" height="18" rx="6" fill="#172B45"/>
+  <rect x="496" y="556" width="48" height="94" rx="10" fill="#263445"/>
+  <!-- bantalan -->
+  <rect x="290" y="468" width="460" height="82" rx="26" fill="url(#bed)"/>
+  <rect x="300" y="476" width="440" height="22" rx="11" fill="#fff" opacity=".18"/>
+  <path d="M598 468 V550" stroke="#125489" stroke-width="4" opacity=".6"/>
+  <!-- handuk di meja -->
+  <rect x="316" y="430" width="120" height="46" rx="23" fill="#fff"/>
+  <rect x="316" y="430" width="120" height="46" rx="23" stroke="#D4E8F8" stroke-width="3"/>
+  <rect x="330" y="444" width="92" height="6" rx="3" fill="#EAF4FC"/>
+
+  <!-- Bola latihan -->
+  <ellipse cx="848" cy="660" rx="96" ry="16" fill="#172B45" opacity=".16"/>
+  <circle cx="848" cy="574" r="92" fill="url(#ball)"/>
+  <ellipse cx="816" cy="534" rx="30" ry="18" fill="#fff" opacity=".28" transform="rotate(-30 816 534)"/>
+
+  <!-- Kursi roda terapis -->
+  <ellipse cx="190" cy="676" rx="84" ry="12" fill="#172B45" opacity=".14"/>
+  <rect x="184" y="560" width="12" height="82" rx="5" fill="#263445"/>
+  <rect x="136" y="520" width="108" height="42" rx="21" fill="#172B45"/>
+  <rect x="146" y="526" width="88" height="10" rx="5" fill="#fff" opacity=".14"/>
+  <path d="M190 642 L126 664 M190 642 L254 664 M190 642 L190 670" stroke="#263445" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="124" cy="668" r="9" fill="#172B45"/>
+  <circle cx="256" cy="668" r="9" fill="#172B45"/>
+  <circle cx="190" cy="674" r="9" fill="#172B45"/>
+
+  <!-- Tanaman lantai -->
+  <ellipse cx="62" cy="708" rx="44" ry="8" fill="#172B45" opacity=".14"/>
+  <path d="M26 628 h72 l-10 78 h-52 z" fill="#fff"/>
+  <path d="M26 628 h72 l-2 14 h-68 z" fill="#EAF4FC"/>
+  <g fill="#2F9E74">
+    <path d="M62 628 C26 614 14 568 34 536 C58 560 68 598 62 628Z"/>
+    <path d="M62 628 C98 612 110 564 90 530 C66 556 56 596 62 628Z" fill="#128354"/>
+    <path d="M62 628 C52 590 58 548 62 508 C80 552 78 596 62 628Z" fill="#3FB589"/>
+  </g>
+
+  <!-- Matras latihan gulung -->
+  <g transform="translate(580 640)">
+    <rect x="0" y="0" width="150" height="30" rx="15" fill="#D4E8F8"/>
+    <rect x="0" y="0" width="150" height="30" rx="15" stroke="#B7D4EC" stroke-width="3"/>
+    <circle cx="136" cy="15" r="9" stroke="#1769AA" stroke-width="3" fill="#fff"/>
+  </g>
+</svg>
