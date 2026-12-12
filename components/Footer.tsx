@@ -1,9 +1,7 @@
 import Link from "next/link";
-import { BUSINESS, NAV } from "@/lib/site";
+import { BUSINESS, NAV, WA_PLAIN_URL } from "@/lib/site";
 import { FacebookIcon, InstagramIcon, ThreadsIcon, WhatsAppIcon } from "./Icons";
 import { Logo, external } from "./ui";
-
-const WA_PRIMARY_PLAIN = "https://wa.me/6289672094027";
 
 export function Footer() {
   return (
@@ -48,7 +46,7 @@ export function Footer() {
             <p className="font-display font-bold text-white">Terhubung</p>
             <ul className="mt-4 flex flex-col gap-2.5 text-sm">
               <li>
-                <a href={WA_PRIMARY_PLAIN} className="inline-flex items-center gap-2 transition-colors hover:text-white" {...external}>
+                <a href={WA_PLAIN_URL} className="inline-flex items-center gap-2 transition-colors hover:text-white" {...external}>
                   <WhatsAppIcon size={16} /> {BUSINESS.phoneDisplay}
                 </a>
               </li>

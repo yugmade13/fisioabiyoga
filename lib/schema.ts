@@ -1,5 +1,5 @@
 import type { ConditionPage } from "./conditions";
-import { BUSINESS, FAQ, SERVICE_AREAS, SITE_URL } from "./site";
+import { BUSINESS, FAQ, SERVICE_AREAS, SITE_URL, THERAPIST_EDUCATION } from "./site";
 
 const BUSINESS_ID = `${SITE_URL}/#business`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
@@ -75,6 +75,7 @@ function businessNode(homecareOffer: object) {
       honorificSuffix: BUSINESS.therapistTitle,
       image: `${SITE_URL}/images/muhammad-alifudhin-abiyoga.webp`,
       jobTitle: "Fisioterapis",
+      alumniOf: THERAPIST_EDUCATION.map((e) => ({ "@type": "CollegeOrUniversity", name: e.school })),
       identifier: { "@type": "PropertyValue", name: "Nomor STR", value: BUSINESS.strNumber },
     },
     openingHoursSpecification: [
@@ -134,6 +135,7 @@ function subPageJsonLd({
   about,
   faq,
   parents = [],
+  pageType = "WebPage",
 }: {
   path: string;
   name: string;
@@ -142,6 +144,7 @@ function subPageJsonLd({
   faq?: readonly { q: string; a: string }[];
   /** Tingkat breadcrumb di antara Beranda dan halaman ini. */
   parents?: readonly { name: string; path: string }[];
+  pageType?: string;
 }) {
   const url = `${SITE_URL}${path}`;
   return {
@@ -150,7 +153,7 @@ function subPageJsonLd({
       businessNode({ "@type": "Offer", itemOffered: { "@id": homecareServiceId } }),
       homecareServiceNode,
       {
-        "@type": "WebPage",
+        "@type": pageType,
         "@id": `${url}#webpage`,
         url,
         name,
@@ -173,6 +176,17 @@ function subPageJsonLd({
       websiteNode,
     ],
   };
+}
+
+/** Halaman /tentang. */
+export function aboutJsonLd() {
+  return subPageJsonLd({
+    path: "/tentang",
+    name: "Tentang Fisioterapi Abiyoga",
+    crumb: "Tentang Kami",
+    pageType: "AboutPage",
+    about: { "@id": BUSINESS_ID },
+  });
 }
 
 /** Halaman /kondisi. */

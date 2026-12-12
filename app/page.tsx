@@ -33,12 +33,10 @@ import { ClosingCta } from "@/components/ClosingCta";
 import { Footer } from "@/components/Footer";
 import { IconTile, SectionHead, WaButton, external } from "@/components/ui";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
-import { BUSINESS, SERVICE_AREA_COUNT, SERVICE_AREAS, CONDITIONS, STEPS } from "@/lib/site";
+import { BUSINESS, SERVICE_AREA_COUNT, SERVICE_AREAS, CONDITIONS, STEPS, WA_PLAIN_URL } from "@/lib/site";
 import { jsonLd } from "@/lib/schema";
 import { ConditionCard } from "@/components/ConditionCard";
 import { FEATURED_CONDITIONS, VISIBLE_CONDITION_PAGES } from "@/lib/conditions";
-
-const WA_PRIMARY_PLAIN = "https://wa.me/6289672094027";
 
 const QUICK_INFO = [
   { icon: <PinIcon />, label: "Lokasi praktik", value: "Kadilangu, Baki", sub: "Kabupaten Sukoharjo" },
@@ -192,52 +190,16 @@ export default function Home() {
           </ul>
         </div>
 
-        {/* ── Tentang Kami ─────────────────────────────────── */}
-        <section id="tentang-kami" aria-labelledby="tentang-title" className="py-20 md:py-28">
-          <div className="wrap grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
-            <div className="reveal relative sm:pt-10 lg:pt-0">
-              <div className="overflow-hidden rounded-panel">
-                <Image
-                  src="/images/ruang-praktik.svg"
-                  alt="Ilustrasi ruang praktik fisioterapi dengan meja terapi."
-                  width={1000}
-                  height={800}
-                  sizes="(min-width: 1024px) 560px, 100vw"
-                  className="aspect-[5/4] w-full object-cover"
-                />
-              </div>
-              <figure className="relative -mt-8 ml-4 max-w-[300px] rounded-card bg-navy p-5 text-white shadow-lift sm:absolute sm:right-6 sm:top-0 sm:ml-0 sm:mt-0 sm:max-w-[260px] lg:-right-8 lg:-top-8">
-                <span aria-hidden="true" className="block font-display text-5xl leading-none text-primary">
-                  &ldquo;
-                </span>
-                <blockquote className="mt-1 font-display text-[17px] font-semibold leading-snug">
-                  Setiap langkah perawatan dimulai dengan mendengarkan kebutuhan Anda.
-                </blockquote>
-                <figcaption className="mt-3 text-[12px] font-semibold uppercase tracking-[0.14em] text-inverse-muted">
-                  {BUSINESS.tagline}
-                </figcaption>
-              </figure>
-            </div>
-
-            <div>
+        {/* ── Mengapa Abiyoga ──────────────────────────────── */}
+        <section id="mengapa" aria-labelledby="mengapa-title" className="py-20 md:py-28">
+          <div className="wrap">
+            <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
               <SectionHead
-                id="tentang-title"
-                eyebrow="Tentang Kami"
-                title="Pendampingan gerak yang lebih dekat, nyaman, dan personal"
+                id="mengapa-title"
+                eyebrow="Mengapa Abiyoga"
+                title="Pelayanan yang dirancang agar Anda merasa lebih nyaman"
               />
-              <div className="reveal mt-6 space-y-4 text-[16px] leading-relaxed">
-                <p>
-                  Praktik Mandiri Fisioterapi Abiyoga merupakan layanan{" "}
-                  <strong className="font-semibold text-navy">fisioterapi di Baki, Sukoharjo</strong>, yang berlokasi di
-                  Kadilangu. Kami hadir untuk membantu masyarakat memperoleh pendampingan fisioterapi yang terarah
-                  melalui layanan di tempat praktik maupun kunjungan ke rumah.
-                </p>
-                <p className="text-muted">
-                  Setiap layanan diawali dengan komunikasi dan asesmen kondisi agar program dapat disesuaikan dengan
-                  kebutuhan fungsi gerak, aktivitas, dan kenyamanan pasien.
-                </p>
-              </div>
-              <ul aria-label="Fasilitas praktik" className="reveal mt-8 flex flex-wrap gap-2">
+              <ul aria-label="Fasilitas praktik" className="reveal flex flex-wrap gap-2 lg:justify-end">
                 {FACILITIES.map((f) => (
                   <li
                     key={f.label}
@@ -251,6 +213,18 @@ export default function Home() {
                 ))}
               </ul>
             </div>
+            <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {REASONS.map((r) => (
+                <li
+                  key={r.t}
+                  className="reveal rounded-panel border border-line bg-white p-7 transition-[border-color,box-shadow] duration-300 hover:border-line-blue hover:shadow-soft"
+                >
+                  <IconTile>{r.icon}</IconTile>
+                  <h3 className="mt-6 text-lg font-bold">{r.t}</h3>
+                  <p className="mt-2 text-[15px] leading-relaxed text-muted">{r.d}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
@@ -462,7 +436,7 @@ export default function Home() {
         </section>
 
         {/* ── Profil Fisioterapis ──────────────────────────── */}
-        <section id="profil" aria-labelledby="profil-title" className="py-20 md:py-28">
+        <section id="profil" aria-labelledby="profil-title" className="bg-surface-base py-20 md:py-28">
           <div className="wrap grid items-center gap-14 lg:grid-cols-[5fr_7fr] lg:gap-20">
             <figure className="reveal relative mx-auto w-full max-w-md lg:max-w-none">
               <div className="relative aspect-[4/5] overflow-hidden rounded-panel bg-surface-blue shadow-lift">
@@ -510,7 +484,7 @@ export default function Home() {
               </div>
               <ul className="reveal mt-8 grid gap-3 sm:grid-cols-2">
                 {["Pendekatan personal", "Jadwal lebih terarah", "Klinik & homecare", "Komunikasi yang jelas"].map((t) => (
-                  <li key={t} className="flex items-center gap-3 rounded-card border border-line px-4 py-3.5 font-semibold text-navy">
+                  <li key={t} className="flex items-center gap-3 rounded-card border border-line bg-white px-4 py-3.5 font-semibold text-navy">
                     <span aria-hidden="true" className="inline-flex size-7 items-center justify-center rounded-full bg-surface-blue text-primary">
                       <CheckIcon size={15} />
                     </span>
@@ -518,7 +492,13 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
-              <dl className="reveal mt-6 overflow-hidden rounded-card border border-line">
+              <Link
+                href="/tentang"
+                className="reveal mt-6 inline-flex min-h-12 items-center gap-2 font-semibold text-primary hover:underline"
+              >
+                Selengkapnya tentang kami <ArrowRightIcon size={18} />
+              </Link>
+              <dl className="reveal mt-2 overflow-hidden rounded-card border border-line">
                 <div className="flex flex-wrap items-center justify-between gap-3 bg-white p-5">
                   <div>
                     <dt className="text-[12px] font-semibold uppercase tracking-wider text-muted">Nomor STR</dt>
@@ -528,32 +508,6 @@ export default function Home() {
                 </div>
               </dl>
             </div>
-          </div>
-        </section>
-
-        {/* ── Mengapa Abiyoga ──────────────────────────────── */}
-        <section id="mengapa" aria-labelledby="mengapa-title" className="relative overflow-hidden bg-navy py-20 md:py-28">
-          <div aria-hidden="true" className="pointer-events-none absolute -right-40 -top-40 size-[520px] rounded-full bg-primary/30 blur-3xl" />
-          <div aria-hidden="true" className="pointer-events-none absolute -bottom-48 -left-32 size-[420px] rounded-full bg-primary/20 blur-3xl" />
-          <div className="wrap relative">
-            <SectionHead
-              id="mengapa-title"
-              tone="dark"
-              eyebrow="Mengapa Abiyoga"
-              title="Pelayanan yang dirancang agar Anda merasa lebih nyaman"
-            />
-            <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {REASONS.map((r) => (
-                <li
-                  key={r.t}
-                  className="reveal rounded-panel border border-white/10 bg-white/[0.04] p-7 transition-colors duration-300 hover:border-white/20 hover:bg-white/[0.07]"
-                >
-                  <IconTile tone="dark">{r.icon}</IconTile>
-                  <h3 className="mt-6 text-lg font-bold text-white">{r.t}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-inverse-muted">{r.d}</p>
-                </li>
-              ))}
-            </ul>
           </div>
         </section>
 
@@ -647,7 +601,7 @@ export default function Home() {
                     <div>
                       <dt className="text-[12px] font-semibold uppercase tracking-wider text-muted">WhatsApp</dt>
                       <dd className="mt-0.5 text-[15px] font-semibold">
-                        <a className="text-primary hover:underline" href={WA_PRIMARY_PLAIN} {...external}>
+                        <a className="text-primary hover:underline" href={WA_PLAIN_URL} {...external}>
                           {BUSINESS.phoneDisplay}
                         </a>
                       </dd>

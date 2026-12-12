@@ -19,6 +19,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { Navbar } from "@/components/Navbar";
 import { IconTile, SectionHead, WaButton } from "@/components/ui";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
+import { VISIBLE_CONDITION_PAGES } from "@/lib/conditions";
 import { homecareJsonLd } from "@/lib/schema";
 import {
   CONDITIONS,
@@ -215,14 +216,25 @@ export default function HomecarePage() {
                 hasil atau kesembuhan tertentu.
               </p>
               <ul className="mt-5 flex flex-wrap gap-2">
-                {CONDITIONS.map(([name]) => (
-                  <li
-                    key={name}
-                    className="rounded-full border border-line-blue bg-white px-4 py-2 text-[14px] font-semibold text-navy"
-                  >
-                    {name}
-                  </li>
-                ))}
+                {CONDITIONS.map(([name]) => {
+                  const page = VISIBLE_CONDITION_PAGES.find((c) => c.condition === name);
+                  const chip =
+                    "inline-flex min-h-11 items-center rounded-full border border-line-blue bg-white px-4 text-[14px] font-semibold text-navy";
+                  return (
+                    <li key={name}>
+                      {page ? (
+                        <Link
+                          href={`/kondisi/${page.slug}`}
+                          className={`${chip} transition-colors hover:border-primary hover:bg-surface-blue`}
+                        >
+                          {name}
+                        </Link>
+                      ) : (
+                        <span className={chip}>{name}</span>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           </div>

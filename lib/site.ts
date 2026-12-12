@@ -18,8 +18,8 @@ export const BUSINESS = {
   therapist: "Muhammad Alifudhin Abiyoga",
   therapistTitle: "S.Tr.Kes., Ftr",
   strNumber: "FC00001748252967",
-  phone: "+6289672094027",
-  phoneDisplay: "+62 896-7209-4027",
+  phone: "+6285927542042",
+  phoneDisplay: "+62 859-2754-2042",
   street: "Kadilangu RT 1 RW 2",
   village: "Kadilangu",
   district: "Baki",
@@ -34,6 +34,12 @@ export const BUSINESS = {
   facebookUrl: "https://www.facebook.com/profile.php?id=61590041715733",
 } as const;
 
+/** Riwayat pendidikan fisioterapis. */
+export const THERAPIST_EDUCATION = [
+  { program: "D4 Fisioterapi", school: "Universitas 'Aisyiyah Surakarta" },
+  { program: "Pendidikan Profesi Fisioterapis", school: "Poltekkes Kemenkes Surakarta" },
+] as const;
+
 export const OG_IMAGE = {
   url: "/images/og-fisioterapi-abiyoga.jpg",
   width: 1200,
@@ -42,20 +48,23 @@ export const OG_IMAGE = {
   alt: "Fisioterapi Abiyoga: fisioterapi di Sukoharjo dan Solo, klinik dan homecare",
 } as const;
 
+/** Chat WhatsApp tanpa pesan bawaan. */
+export const WA_PLAIN_URL = `https://wa.me/${BUSINESS.phone.slice(1)}`;
+
 export const WA_MESSAGE =
   "Halo Fisioterapi Abiyoga, saya ingin melakukan reservasi fisioterapi. Mohon informasi jadwal yang tersedia.";
 
 export const WA_HOMECARE_MESSAGE =
   "Halo Fisioterapi Abiyoga, saya ingin bertanya tentang layanan fisioterapi homecare. Mohon informasi apakah area saya terjangkau dan jadwal yang tersedia.";
 
-export const WA_HOMECARE_URL = `https://wa.me/6289672094027?text=${encodeURIComponent(WA_HOMECARE_MESSAGE)}`;
+export const WA_HOMECARE_URL = `${WA_PLAIN_URL}?text=${encodeURIComponent(WA_HOMECARE_MESSAGE)}`;
 
-export const WA_URL = `https://wa.me/6289672094027?text=${encodeURIComponent(WA_MESSAGE)}`;
+export const WA_URL = `${WA_PLAIN_URL}?text=${encodeURIComponent(WA_MESSAGE)}`;
 
 /** `direct`: di beranda pun menuju `page`, bukan anchor. */
 export const NAV: readonly { href: string; label: string; page?: string; direct?: boolean }[] = [
   { href: "#beranda", label: "Beranda" },
-  { href: "#tentang-kami", label: "Tentang Kami" },
+  { href: "#tentang-kami", label: "Tentang Kami", page: "/tentang", direct: true },
   { href: "#layanan", label: "Layanan" },
   { href: "#kondisi", label: "Kondisi", page: "/kondisi", direct: true },
   { href: "#homecare", label: "Homecare", page: "/homecare" },

@@ -12,7 +12,7 @@ import { SectionHead, WaButton } from "@/components/ui";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { CONDITION_PAGES, isVisible, VISIBLE_CONDITION_PAGES } from "@/lib/conditions";
 import { conditionJsonLd } from "@/lib/schema";
-import { BUSINESS, OG_IMAGE } from "@/lib/site";
+import { BUSINESS, OG_IMAGE, WA_PLAIN_URL } from "@/lib/site";
 
 export function generateStaticParams() {
   // Draf ikut didaftarkan: Cache Components menolak daftar kosong.
@@ -69,7 +69,7 @@ async function ConditionContent({ params }: Pick<PageProps<"/kondisi/[slug]">, "
   const page = findPage(slug);
   if (!page) notFound();
 
-  const waUrl = `https://wa.me/${BUSINESS.phone.slice(1)}?text=${encodeURIComponent(page.waMessage)}`;
+  const waUrl = `${WA_PLAIN_URL}?text=${encodeURIComponent(page.waMessage)}`;
   const others = VISIBLE_CONDITION_PAGES.filter((c) => c.slug !== page.slug);
 
   return (
