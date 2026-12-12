@@ -1,4 +1,4 @@
-const PRODUCTION_URL = "https://fisioabiyoga.my.id";
+const PRODUCTION_URL = "https://www.fisioabiyoga.my.id";
 
 /**
  * URL dasar situs untuk canonical, sitemap, robots, dan JSON-LD.
