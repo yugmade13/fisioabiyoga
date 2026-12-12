@@ -54,22 +54,22 @@ export function Footer() {
               </li>
               {BUSINESS.instagramUrl && (
                 <li>
-                  <a href={BUSINESS.instagramUrl} className="inline-flex items-center gap-2 transition-colors hover:text-white" {...external}>
-                    <InstagramIcon size={16} /> Instagram: Fisioterapi Abiyoga
+                  <a href={BUSINESS.instagramUrl} aria-label="Instagram: fisioterapiabiyoga" className="inline-flex items-center gap-2 transition-colors hover:text-white" {...external}>
+                    <InstagramIcon size={16} /> fisioterapiabiyoga
                   </a>
                 </li>
               )}
               {BUSINESS.threadsUrl && (
                 <li>
-                  <a href={BUSINESS.threadsUrl} className="inline-flex items-center gap-2 transition-colors hover:text-white" {...external}>
-                    <ThreadsIcon size={16} /> Threads: Fisioterapi Abiyoga
+                  <a href={BUSINESS.threadsUrl} aria-label="Threads: fisioterapiabiyoga" className="inline-flex items-center gap-2 transition-colors hover:text-white" {...external}>
+                    <ThreadsIcon size={16} /> fisioterapiabiyoga
                   </a>
                 </li>
               )}
               {BUSINESS.facebookUrl && (
                 <li>
-                  <a href={BUSINESS.facebookUrl} className="inline-flex items-center gap-2 transition-colors hover:text-white" {...external}>
-                    <FacebookIcon size={16} /> Facebook: Fisioterapi Abiyoga
+                  <a href={BUSINESS.facebookUrl} aria-label="Facebook: Fisioterapi Abiyoga" className="inline-flex items-center gap-2 transition-colors hover:text-white" {...external}>
+                    <FacebookIcon size={16} /> Fisioterapi Abiyoga
                   </a>
                 </li>
               )}
