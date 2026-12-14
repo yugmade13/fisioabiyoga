@@ -135,7 +135,7 @@ export default function Home() {
               <div className="relative overflow-hidden rounded-panel shadow-lift ring-1 ring-white/60">
                 <Image
                   src={heroImg}
-                  alt="Ilustrasi foto fisioterapis mendampingi pasien melakukan latihan gerak bahu."
+                  alt="Ilustrasi fisioterapis membantu pasien melakukan latihan gerak bahu di ruang praktik."
                   placeholder="blur"
                   preload
                   loading="eager"
@@ -465,7 +465,7 @@ export default function Home() {
             <div>
               <SectionHead id="profil-title" eyebrow="Profil Fisioterapis" title={
                   <span className="@container block">
-                    <span className="block">Didampingi langsung oleh</span>
+                    <span className="block">Didampingi langsung oleh</span>{" "}
                     <span className="mt-2 block whitespace-nowrap text-[min(1.875rem,4.8cqw)] leading-tight">
                       {BUSINESS.therapist}, {BUSINESS.therapistTitle}
                     </span>

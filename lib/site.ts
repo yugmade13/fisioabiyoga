@@ -26,6 +26,9 @@ export const BUSINESS = {
   city: "Kabupaten Sukoharjo",
   region: "Jawa Tengah",
   postalCode: "57556",
+  // Titik tempat praktik dari Google Maps.
+  latitude: -7.60433,
+  longitude: 110.790476,
   hours: "Senin–Sabtu, 10.00–17.00 WIB",
   mapsUrl:
     "https://www.google.com/maps/search/?api=1&query=Praktik+Mandiri+Fisioterapi+Abiyoga+Kadilangu+Baki+Sukoharjo",

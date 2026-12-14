@@ -67,6 +67,11 @@ function businessNode(homecareOffer: object) {
       postalCode: BUSINESS.postalCode,
       addressCountry: "ID",
     },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: BUSINESS.latitude,
+      longitude: BUSINESS.longitude,
+    },
     hasMap: BUSINESS.mapsUrl,
     areaServed,
     employee: {

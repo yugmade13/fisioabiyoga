@@ -13,7 +13,7 @@ const jakarta = Plus_Jakarta_Sans({
 
 const TITLE = "Fisioterapi Sukoharjo & Solo | Homecare Abiyoga";
 const DESCRIPTION =
-  "Fisioterapi Abiyoga menyediakan layanan fisioterapi di Baki, Sukoharjo, dan kunjungan homecare di Sukoharjo dan Solo. Reservasi via WhatsApp minimal H-1.";
+  "Fisioterapi di Baki, Sukoharjo: praktik klinik dan panggilan ke rumah (homecare) di Sukoharjo, Solo, dan Klaten. Reservasi via WhatsApp minimal H-1.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
